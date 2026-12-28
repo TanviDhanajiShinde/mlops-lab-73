@@ -110,3 +110,24 @@ def test_clean_normalizes_any_region_text(regions):
 #   @given(st.lists(st.text(max_size=12), min_size=1, max_size=30))
 #   whatever text arrives in region, normalise_region returns only
 #   North, South, East, West, Central or Unknown.
+
+
+def test_normalise_region_strips_spaces_and_fixes_case():
+    df = pd.DataFrame({"region": ["  north  ", "SOUTH ", " west"]})
+    out = normalise_region(df)
+    assert out["region"].tolist() == ["North", "South", "West"]
+
+
+def test_to_numbers_converts_text_to_nan():
+    df = pd.DataFrame(
+        {
+            "age": ["forty", "25"],
+            "income": ["52,300", "40000"],
+            "employment_years": ["unknown", "3"],
+        }
+    )
+    out = to_numbers(df)
+    assert pd.isna(out.loc[0, "age"])
+    assert out.loc[1, "age"] == 25
+    assert pd.isna(out.loc[0, "income"])
+    assert out.loc[1, "income"] == 40000
