@@ -29,6 +29,7 @@ def fill_missing(df: pd.DataFrame) -> pd.DataFrame:
         out[col] = out[col].fillna(out[col].median())
     return out
 
+
 NUMBER_COLUMNS = ("age", "income", "employment_years")
 
 
@@ -38,6 +39,8 @@ def to_numbers(df: pd.DataFrame) -> pd.DataFrame:
     for col in NUMBER_COLUMNS:
         out[col] = pd.to_numeric(out[col], errors="coerce")
     return out
+
+
 
 def clean(df: pd.DataFrame) -> pd.DataFrame:
     """Full cleaning step used by training, the Airflow DAG and CI."""
