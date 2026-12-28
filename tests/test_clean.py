@@ -1,4 +1,3 @@
-import pandas as pd
 from loanrisk.clean import normalise_region, to_numbers
 
 """Tests for src/loanrisk/clean.py.
