@@ -41,7 +41,6 @@ def to_numbers(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
-
 def clean(df: pd.DataFrame) -> pd.DataFrame:
     """Full cleaning step used by training, the Airflow DAG and CI."""
     return fill_missing(drop_invalid_rows(normalise_region(to_numbers(df))))
