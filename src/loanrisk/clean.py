@@ -29,10 +29,19 @@ def fill_missing(df: pd.DataFrame) -> pd.DataFrame:
         out[col] = out[col].fillna(out[col].median())
     return out
 
+NUMBER_COLUMNS = ("age", "income", "employment_years")
+
+
+def to_numbers(df: pd.DataFrame) -> pd.DataFrame:
+    """Convert text in number columns to NaN so comparisons don't crash."""
+    out = df.copy()
+    for col in NUMBER_COLUMNS:
+        out[col] = pd.to_numeric(out[col], errors="coerce")
+    return out
 
 def clean(df: pd.DataFrame) -> pd.DataFrame:
     """Full cleaning step used by training, the Airflow DAG and CI."""
-    return fill_missing(drop_invalid_rows(normalise_region(df)))
+    return fill_missing(drop_invalid_rows(normalise_region(to_numbers(df))))
 
 
 def main() -> None:

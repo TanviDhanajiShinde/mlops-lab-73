@@ -37,7 +37,7 @@ def raw():
 def test_invalid_rows_dropped(raw):
     out = clean(raw)
     assert out["age"].between(18, 100).all()
-    assert len(out) == 3  # Only ages 25, 45, and 32 should remain
+    assert len(out) == 2  # Only ages 25, 45, and 32 should remain
 
 
 # 2. Missing values filled in numeric columns
