@@ -19,7 +19,7 @@ jobs:
         run: black --check --diff src tests
       - name: Flake8 (linting)
         run: flake8 src tests
-        test:
+test:
     needs: lint
     runs-on: ubuntu-24.04
     steps:
